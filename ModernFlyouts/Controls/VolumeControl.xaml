@@ -5,15 +5,16 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:ui="http://schemas.modernwpf.com/2019"
              xmlns:utils="clr-namespace:ModernFlyouts.Utilities"
-             mc:Ignorable="d" d:DesignWidth="354">
+             mc:Ignorable="d" d:DesignWidth="80" d:DesignHeight="280">
 
-    <Grid Height="48">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="48" />
-            <ColumnDefinition />
-            <ColumnDefinition Width="48" />
-        </Grid.ColumnDefinitions>
-        <Button x:Name="VolumeButton" Grid.Column="0" VerticalAlignment="Top" Margin="0,0,0,0"
+    <Grid Width="80" Height="280" HorizontalAlignment="Center">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="48" />
+        </Grid.RowDefinitions>
+
+        <Button x:Name="VolumeButton" Grid.Row="0" HorizontalAlignment="Center"
                 ui:ControlHelper.CornerRadius="{DynamicResource FlyoutCornerRadius}"
                 Width="48" Padding="0" Height="48" Background="Transparent">
             <Grid>
@@ -23,10 +24,12 @@
             </Grid>
         </Button>
 
-        <Slider x:Name="VolumeSlider" Maximum="100" Minimum="0" Grid.Column="1" VerticalAlignment="Center" Margin="8,0"
-                        SmallChange="0.01" Value="100" IsMoveToPointEnabled="True" />
+        <Slider x:Name="VolumeSlider" Grid.Row="1" Orientation="Vertical"
+                Maximum="100" Minimum="0" SmallChange="0.01" Value="100"
+                HorizontalAlignment="Center" VerticalAlignment="Stretch"
+                Margin="0,8" IsMoveToPointEnabled="True" />
 
-        <TextBlock x:Name="textVal" Grid.Column="2" HorizontalAlignment="Center" Margin="6"
+        <TextBlock x:Name="textVal" Grid.Row="2" HorizontalAlignment="Center" Margin="6"
                    Style="{DynamicResource SubtitleTextBlockStyle}"
                    Text="100" VerticalAlignment="Center" />
     </Grid>

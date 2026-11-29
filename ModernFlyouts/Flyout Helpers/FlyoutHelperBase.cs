@@ -11,6 +11,14 @@ namespace ModernFlyouts
 
         #region Properties
 
+        private double flyoutWidth = UI.UIManager.FlyoutWidth;
+
+        public double FlyoutWidth
+        {
+            get => flyoutWidth;
+            set => SetProperty(ref flyoutWidth, value);
+        }
+
         private FrameworkElement primaryContent;
 
         public FrameworkElement PrimaryContent

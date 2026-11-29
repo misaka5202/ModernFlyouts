@@ -27,6 +27,8 @@ namespace ModernFlyouts
         private List<MediaSessionManager> mediaSessionManagers = new();
         private bool isVolumeFlyout = true;
 
+        private const double CompactFlyoutWidth = 80;
+
         #region Properties
 
         public CompositeCollection AllMediaSessions { get; } = new();
@@ -127,6 +129,10 @@ namespace ModernFlyouts
 
             ValidatePrimaryContentVisible();
             ValidateSecondaryContentVisible();
+
+            FlyoutWidth = isVolumeFlyout && !SecondaryContentVisible
+                ? CompactFlyoutWidth
+                : UI.UIManager.FlyoutWidth;
 
             if ((isVolumeFlyout && PrimaryContentVisible) || (isMediaKey && SecondaryContentVisible))
             {

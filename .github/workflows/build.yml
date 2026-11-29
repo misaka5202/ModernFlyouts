@@ -1,0 +1,80 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-app:
+    name: Build app binaries (x64)
+    runs-on: windows-2022
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install .NET 9 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Restore
+        run: msbuild ModernFlyouts.sln -t:Restore -p:Configuration=Release -p:Platform=x64 -m
+
+      - name: Build app
+        run: msbuild ModernFlyouts/ModernFlyouts.csproj -p:Configuration=Release -p:Platform=x64 -m
+
+      - name: Build host
+        run: msbuild ModernFlyoutsHost/ModernFlyoutsHost.vcxproj -p:Configuration=Release -p:Platform=x64 -m
+
+      - name: Upload binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: ModernFlyouts-x64-bin
+          path: |
+            **/bin/x64/Release/**
+            **/x64/Release/**
+          if-no-files-found: warn
+
+  build-package:
+    name: Build sideload package (x64)
+    runs-on: windows-2022
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install .NET 9 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Restore
+        run: msbuild ModernFlyouts.sln -t:Restore -p:Configuration=Release -p:Platform=x64 -m
+
+      - name: Build sideload appx
+        run: >
+          msbuild ModernFlyouts.Package/ModernFlyouts.Package.wapproj
+          -p:Configuration=Release
+          -p:Platform=x64
+          -p:AppxBundle=Always
+          -p:AppxBundlePlatforms=x64
+          -p:AppxPackageSigningEnabled=false
+          -p:UapAppxPackageBuildMode=SideloadOnly
+          -p:AppxPackageDir=${{ github.workspace }}\artifacts\
+          -m
+
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ModernFlyouts-x64-sideload
+          path: artifacts\
+          if-no-files-found: warn

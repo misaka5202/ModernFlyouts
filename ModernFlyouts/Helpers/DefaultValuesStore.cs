@@ -44,7 +44,7 @@ namespace ModernFlyouts.Helpers
 
         #region Audio module related
 
-        public const bool ShowGSMTCInVolumeFlyout = true;
+        public const bool ShowGSMTCInVolumeFlyout = false;
 
         public const bool ShowVolumeControlInGSMTCFlyout = true;
 
